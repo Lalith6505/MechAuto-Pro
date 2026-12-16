@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MechAuto Pro — Precision Mechanical &amp; Automotive Engineering Suite</title>
+  <meta name="description" content="100% offline Android engineering toolkit for Mechanical & Automotive Engineers: Engine Kinematics, BMEP, Gearbox & Tire Speeds, Beam SFD/BMD, Shaft Torsion, ISO 898-1 Bolts, ISO 286 Fits, Hydraulics, Otto/Diesel P-V, CNC CAM & OBD-II." />
+  <link rel="icon" type="image/png" href="assets/icon_512.png" />
+  <style>
+    :root {
+      --bg-deep: #0a0f1a;
+      --bg-surface: #111927;
+      --bg-card: #162033;
+      --bg-elev: #1a2538;
+      --border: #26354d;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --violet: #a78bfa;
+      --crimson: #ef4444;
+      --text-pri: #f1f5f9;
+      --text-sec: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-pri);
+      line-height: 1.65;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(10, 15, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      color: var(--text-pri);
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 0.94rem; font-weight: 600; }
+    .nav-links a { color: var(--text-sec); }
+    .nav-links a:hover { color: var(--text-pri); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 54px;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(34, 211, 238, 0.14), transparent 50%),
+        radial-gradient(circle at 12% 38%, rgba(245, 158, 11, 0.10), transparent 46%),
+        linear-gradient(180deg, rgba(22, 32, 51, 0.35), transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.25rem);
+      line-height: 1.13;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    h1 .accent { color: var(--cyan); }
+    .lead {
+      font-size: 1.07rem;
+      color: var(--text-sec);
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: var(--cyan);
+      color: #06101c;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.22);
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-pri);
+      border-color: var(--border);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 520px;
+    }
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-box .num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--text-sec); }
+
+    .banner-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .banner-frame img { width: 100%; display: block; }
+
+    /* Sections */
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 34px; }
+    .sec-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .sec-sub { color: var(--text-sec); max-width: 720px; }
+
+    /* Feature Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .card h3 { font-size: 1.18rem; margin-bottom: 10px; }
+    .card p { color: var(--text-sec); font-size: 0.94rem; margin-bottom: 14px; }
+    .card ul { list-style: none; display: grid; gap: 7px; }
+    .card li {
+      font-size: 0.9rem;
+      color: var(--text-pri);
+      padding-left: 18px;
+      position: relative;
+    }
+    .card li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: bold;
+    }
+
+    /* Screenshots */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .shot-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .shot-card img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .shot-card span { font-size: 0.86rem; font-weight: 600; color: var(--text-sec); }
+
+    /* Privacy & Standards Strip */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .trust-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .trust-item h4 { color: var(--emerald); margin-bottom: 8px; font-size: 1.05rem; }
+    .trust-item p { color: var(--text-sec); font-size: 0.92rem; }
+
+    /* Footer */
+    footer {
+      background: var(--bg-surface);
+      padding: 42px 0;
+      color: var(--text-sec);
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-4, .trust-grid { grid-template-columns: 1fr; }
+      .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .shots-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/icon_512.png" alt="MechAuto Pro Icon" />
+        <div>MECHAUTO <span>PRO</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="#modules">Engineering Suite</a>
+        <a href="#screenshots">App Preview</a>
+        <a href="#privacy">Zero-Data Privacy</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-pill">100% OFFLINE • ZERO ADS • ZERO TRACKING</div>
+          <h1>Precision Pocket CAD &amp; <span class="accent">Engineering Suite</span> for Mechanical &amp; Automotive Engineers</h1>
+          <p class="lead">
+            Run instant powertrain kinematics, shaft Von Mises checks, beam SFD/BMD diagrams, ISO bolt torques,
+            hydraulic sizing, Otto/Diesel P-V loops, CNC feeds, ISO 286 fits, and OBD-II diagnostics — right on the
+            workshop floor or dyno cell with zero internet dependency.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#screenshots">Explore Live Interface</a>
+            <a class="btn btn-secondary" href="privacy-policy.html">Read Official Privacy Policy</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="num">20+</div>
+              <div class="lbl">Verified Engineering Solvers</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">5</div>
+              <div class="lbl">Live Canvas Diagrams</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">0 KB</div>
+              <div class="lbl">Telemetry or Data Collected</div>
+            </div>
+          </div>
+        </div>
+        <div class="banner-frame">
+          <img src="assets/banner_1024x500.png" alt="MechAuto Pro Engineering Preview Banner" />
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">Four Integrated Workbenches + Project Log</div>
+          <h2>Built for Design Offices, Dyno Bays &amp; Machine Shops</h2>
+          <p class="sec-sub">Every formula is verified with unit tests against ISO 898-1, ISO 286, ISO 281, Darcy-Weisbach, and classical machine design mechanics.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-bar" style="background: var(--cyan);"></div>
+            <h3>AutoLab — Powertrain &amp; Vehicle Dynamics</h3>
+            <p>Full slider-crank engine kinematics, BMEP, drivetrain ratios, road load aero, and braking weight shift.</p>
+            <ul>
+              <li>Engine Displacement, CR, Mean &amp; Peak Piston Speed + G-Load</li>
+              <li>Bidirectional Torque &harr; Power, BMEP, CFM Airflow &amp; Injector cc/min</li>
+              <li>Metric Tire Parser (e.g., <code>225/45R17</code>) &amp; Multi-Gear Speed Curves</li>
+              <li>Aerodynamic Drag Cd·A, Rolling Resistance, EV Wh/km &amp; Range</li>
+              <li>Braking Distance &amp; Dynamic Front/Rear Axle Weight Transfer</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-bar" style="background: var(--amber);"></div>
+            <h3>MechDesign — Structures &amp; Machine Elements</h3>
+            <p>Rapid sizing and safety factor verification for shafts, structural beams, bolted joints, gears, and bearings.</p>
+            <ul>
+              <li>Drive Shaft Combined Torsion + Bending Von Mises Stress &amp; Twist</li>
+              <li>Beam Analyzer with Live SFD, BMD &amp; Deflection Curve Canvas</li>
+              <li>ISO 898-1 Metric Bolt Preload, Torque &amp; Tap Drill (M4–M36)</li>
+              <li>Spur Gear Pitch/Center Geometry, Lewis Bending Stress &amp; Undercut Check</li>
+              <li>Wahl-Corrected Helical Spring Rate &amp; ISO 281 L10 Bearing Fatigue Life</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-bar" style="background: var(--emerald);"></div>
+            <h3>Thermo — Fluids, Hydraulics &amp; Cycles</h3>
+            <p>Model actuators, piping head losses, thermodynamic combustion loops, and thermal growth.</p>
+            <ul>
+              <li>Double-Acting Hydraulic Cylinder Extend/Retract kN, mm/s &amp; Pump kW</li>
+              <li>Darcy-Weisbach Pipe Flow, Reynolds Regime &amp; Haaland Friction Factor</li>
+              <li>Otto &amp; Diesel Air-Standard Cycle Thermal Efficiency &amp; P-V Loop</li>
+              <li>Radiator Heat Rejection (kW / BTU/hr) &amp; Constrained Thermal Expansion</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-bar" style="background: var(--violet);"></div>
+            <h3>Workshop — CNC CAM, Tolerances &amp; Diagnostics</h3>
+            <p>Instant shop-floor references, unit conversions, and local technical report exporting.</p>
+            <ul>
+              <li>CNC Milling RPM, Table Feed, Metal Removal Rate (MRR) &amp; Spindle kW</li>
+              <li>ISO 286 Hole/Shaft Limits &amp; Fits (<code>H7/f7</code>–<code>H7/s6</code>) with Visual Band</li>
+              <li>8-Domain Engineering Unit Converter (Torque, Power, Pressure, Flow, etc.)</li>
+              <li>OBD-II Fault Code Lookup with Root Cause &amp; Scope Inspection Steps</li>
+              <li>14-Alloy Engineering Materials Sheet + Local Project Log (.txt Export)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">Interface Preview</div>
+          <h2>Dark-Mode CAD Readability in Bright Shops or Night Garages</h2>
+          <p class="sec-sub">Engineered with Material 3 dark surfaces, monospace numeric alignment, and real-time reactive Jetpack Compose Canvas plots.</p>
+        </div>
+        <div class="shots-grid">
+          <div class="shot-card">
+            <img src="assets/screenshot_01_autolab.png" alt="AutoLab Screen" />
+            <span>AutoLab &amp; Gearbox Curves</span>
+          </div>
+          <div class="shot-card">
+            <img src="assets/screenshot_02_mechdesign.png" alt="MechDesign Beam SFD/BMD Screen" />
+            <span>Beam SFD/BMD &amp; Shaft Design</span>
+          </div>
+          <div class="shot-card">
+            <img src="assets/screenshot_03_thermo.png" alt="Thermo Cycle P-V Screen" />
+            <span>Otto Cycle P-V &amp; Hydraulics</span>
+          </div>
+          <div class="shot-card">
+            <img src="assets/screenshot_04_workshop.png" alt="Workshop ISO Fits and OBD-II" />
+            <span>ISO 286 Fits, OBD-II &amp; Logs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">Google Play Data Safety Commitment</div>
+          <h2>Private by Architecture. Zero Network Permissions.</h2>
+          <p class="sec-sub">Your proprietary powertrain specs, chassis geometry, and tolerance calculations belong strictly to you.</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <h4>No Internet Permission</h4>
+            <p>MechAuto Pro omits <code>android.permission.INTERNET</code> from its manifest. Calculations never leave your Android device.</p>
+          </div>
+          <div class="trust-item">
+            <h4>Zero Ads &amp; Zero SDK Trackers</h4>
+            <p>No ad banners, no analytics SDKs, no crash telemetry harvesting, and no account login wall.</p>
+          </div>
+          <div class="trust-item">
+            <h4>User-Controlled Exports</h4>
+            <p>Saved calculation snapshots stay in sandboxed local storage and export only when you tap Share or Export Report.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: var(--text-pri);">MechAuto Pro</strong><br />
+        Developed by Eng. Lalith Prasanna Madanayake<br />
+        Sisaara Engineers Private Limited • Colombo, Sri Lanka<br />
+        Support: <a href="mailto:lmadanayake@gmail.com">lmadanayake@gmail.com</a> • +94 77 721 0775
+      </div>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="privacy.html">Privacy Alias</a>
+        <a href="terms.html">Terms &amp; Engineering Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
